@@ -1,0 +1,529 @@
+/* ==========================================================================
+   Page layouts and page-specific composition
+   ========================================================================== */
+
+/* 12-column span helpers used by page grids */
+.span-4 {
+  grid-column: span 4;
+}
+.span-5 {
+  grid-column: span 5;
+}
+.span-6 {
+  grid-column: span 6;
+}
+.span-7 {
+  grid-column: span 7;
+}
+.span-8 {
+  grid-column: span 8;
+}
+.span-12 {
+  grid-column: span 12;
+}
+
+/* ------------------------------ dashboard ------------------------------ */
+.dashboard-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 15px;
+  align-items: stretch;
+}
+
+.risk-hero-card {
+  background:
+    radial-gradient(130% 120% at 50% 0%, rgba(45, 95, 224, 0.045), transparent 60%),
+    var(--surface);
+}
+
+.risk-hero-warming .empty-state {
+  border: 0;
+  background: transparent;
+  min-height: 220px;
+}
+
+.dashboard-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 15px;
+  align-items: stretch;
+}
+
+.dashboard-lower-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 15px;
+  align-items: stretch;
+}
+
+/* ------------------------------ monitoring ------------------------------ */
+.monitor-kpis {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.monitor-main-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 15px;
+  align-items: stretch;
+}
+
+.monitor-secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 15px;
+  align-items: stretch;
+}
+
+.monitor-config-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 15px;
+  align-items: start;
+}
+
+/* ------------------------------ prediction ------------------------------ */
+.prediction-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 15px;
+  align-items: stretch;
+}
+
+.prediction-chart-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 15px;
+  align-items: stretch;
+}
+
+.prediction-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 15px;
+  align-items: stretch;
+}
+
+.score-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.score-facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+}
+
+.score-facts span {
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.score-facts strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.score-facts small {
+  font-size: 9px;
+  color: var(--muted-2);
+  line-height: 1.35;
+}
+
+.model-quality-card {
+  margin-top: 0;
+}
+
+/* ------------------------------ recommendations ------------------------------ */
+.recommendation-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 15px;
+  align-items: stretch;
+}
+
+.recommendation-score-card {
+  grid-column: span 4;
+}
+
+.recommendation-hero-grid > .span-8 {
+  grid-column: span 8;
+}
+
+.recommendation-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 15px;
+  align-items: stretch;
+}
+
+.recommendation-support-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 15px;
+  align-items: stretch;
+}
+
+.assessment-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.assessment-probability {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+
+.assessment-main .eyebrow {
+  margin-bottom: 1px;
+}
+
+.assessment-main .risk-level {
+  margin-top: 7px;
+}
+
+.assessment-rings {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+.assessment-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 9px 10px;
+  min-width: 66px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  text-align: center;
+}
+
+.assessment-ring span {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.assessment-ring strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.root-cause-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 22px;
+}
+
+.root-cause-copy {
+  min-width: 0;
+}
+
+.root-cause-copy h3 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+.prose-lead {
+  font-size: 12.5px;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
+.data-points {
+  margin-top: 14px;
+}
+
+.data-points h4 {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+.data-points ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.data-points li {
+  position: relative;
+  padding-left: 17px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.data-points li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.root-cause-factors {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+
+.root-factor {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.root-factor-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.root-factor-top span {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.root-factor-top strong {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--danger);
+}
+
+.root-factor small {
+  font-size: 9.5px;
+  color: var(--muted-2);
+  line-height: 1.35;
+}
+
+/* ------------------------------ incidents ------------------------------ */
+.incident-main-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 15px;
+  align-items: start;
+}
+
+.incident-main-grid > .span-7 {
+  grid-column: span 7;
+}
+
+.incident-main-grid > .span-5 {
+  grid-column: span 5;
+}
+
+/* --------------------------- responsive grids --------------------------- */
+@media (max-width: 1400px) {
+  .dashboard-hero-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+
+  .dashboard-hero-grid .alerts-snapshot-card {
+    grid-column: 1 / -1;
+  }
+
+  .monitor-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1200px) {
+  .prediction-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .prediction-hero-grid > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .recommendation-score-card {
+    grid-column: span 5;
+  }
+
+  .recommendation-hero-grid > .span-8 {
+    grid-column: span 7;
+  }
+
+  .monitor-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1080px) {
+  .dashboard-main-grid,
+  .dashboard-lower-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .monitor-main-grid > .span-8,
+  .monitor-main-grid > .span-4,
+  .monitor-secondary-grid > .span-7,
+  .monitor-secondary-grid > .span-5,
+  .monitor-config-grid > .span-6,
+  .prediction-chart-row > .span-8,
+  .prediction-chart-row > .span-4,
+  .prediction-detail-grid > .span-7,
+  .prediction-detail-grid > .span-5,
+  .recommendation-actions-grid > .span-7,
+  .recommendation-actions-grid > .span-5,
+  .recommendation-support-grid > .span-7,
+  .recommendation-support-grid > .span-5 {
+    grid-column: 1 / -1;
+  }
+
+  .recommendation-score-card,
+  .recommendation-hero-grid > .span-8 {
+    grid-column: 1 / -1;
+  }
+
+  .root-cause-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .root-cause-factors {
+    padding-left: 0;
+    padding-top: 12px;
+    border-left: 0;
+    border-top: 1px solid var(--line-2);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .incident-main-grid > .span-7,
+  .incident-main-grid > .span-5 {
+    grid-column: 1 / -1;
+  }
+
+  .alerts-layout > .span-8 {
+    grid-column: 1 / -1;
+  }
+
+  .alerts-side {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .settings-grid > .span-6 {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 980px) {
+  .dashboard-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-hero-grid .alerts-snapshot-card {
+    grid-column: auto;
+  }
+
+  .prediction-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prediction-hero-grid > :last-child {
+    grid-column: auto;
+  }
+
+  .monitor-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .alerts-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .assessment-main {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .assessment-rings {
+    width: 100%;
+  }
+
+  .assessment-ring {
+    flex: 1;
+  }
+
+  .root-cause-factors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .dashboard-hero-grid,
+  .dashboard-main-grid,
+  .dashboard-lower-grid,
+  .prediction-chart-row,
+  .prediction-detail-grid,
+  .recommendation-actions-grid,
+  .recommendation-support-grid,
+  .monitor-main-grid,
+  .monitor-secondary-grid,
+  .monitor-config-grid {
+    gap: 12px;
+  }
+
+  .score-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .monitor-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .score-facts,
+  .monitor-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .assessment-rings {
+    flex-direction: column;
+  }
+
+  .assessment-ring {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}

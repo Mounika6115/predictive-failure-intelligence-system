@@ -1,0 +1,15 @@
+# --- core (required) ---
+fastapi>=0.110
+uvicorn[standard]>=0.27
+psutil>=5.9
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+joblib>=1.3
+httpx>=0.26
+# --- tests ---
+pytest>=8.0
+# --- optional upgrades (the app works without them) ---
+# sentence-transformers>=2.7   # real semantic embeddings (all-MiniLM-L6-v2)
+# chromadb>=0.5                # persistent vector DB (set VECTOR_STORE=chroma)
+# psycopg[binary]>=3.1         # monitor a real PostgreSQL (set MONITORED_PG_DSN)
