@@ -1,4 +1,6 @@
-# AI Future Failure Simulator
+# predictive-failure-intelligence-system
+
+## AI Future Failure Simulator
 
 Monitors a server in real time, **predicts failures before they happen**, finds similar past incidents,
 explains the risk in plain language and lets you ask "what if traffic doubles?".
@@ -185,7 +187,7 @@ is authenticated during the handshake as well.
 
 ## Tests
 ```bash
-cd backend && python -m pytest -q      # 38 tests, about 30 s
+cd backend && python -m pytest -q      # 41 tests
 ```
 Covers label correctness, no train/serve feature skew, guardrail rejection of invented numbers, retrieval relevance,
 model-vs-baseline sanity, simulation monotonicity, the API including a full replay, and the authentication layer
