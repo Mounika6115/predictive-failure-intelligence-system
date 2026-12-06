@@ -106,7 +106,46 @@ accounts have access to the same dashboard APIs.
 There is **no self-service password recovery**; a PFIS administrator resets passwords with the CLI. Do not expose
 the backend directly to the internet without TLS and `PFIS_COOKIE_SECURE=1`.
 
-## Deployment (Railway or Docker)
+## Deployment (single Render Web Service)
+
+The repository-root `Dockerfile` builds the React production assets and runs them with the existing FastAPI
+application in one container. Nginx serves the frontend on Render's injected `PORT` and proxies `/api/`,
+`/health`, and `/ws/` to FastAPI on loopback. The browser continues to use same-origin relative API and WebSocket
+URLs; authentication cookies remain `HttpOnly`, `SameSite=Lax`, and secure in production. `render.yaml` selects
+the root Dockerfile and `/health` as the Render health check.
+
+Create one Render Web Service from this repository and use the included Blueprint configuration, or configure
+the root `Dockerfile` manually. Render supplies `PORT`; do not set it to a fixed value. The container defaults
+`DATA_DIR` to `/var/data` and stores SQLite, the trained model, evaluation report, vector index, and logs there.
+You may set `DATA_DIR` to another writable directory; individual `DB_PATH`, `MODEL_PATH`, `REPORT_PATH`,
+`VECTOR_DIR`, and `LOG_DIR` environment variables can override their respective paths.
+
+**Persistent storage:** Render Free Web Services do not support persistent disks, so data under `/var/data`
+is ephemeral and can be lost when the service restarts, sleeps, or is redeployed. For durable SQLite users,
+sessions, metrics, and model state, use a paid Render instance and attach a persistent disk mounted at
+`/var/data`. Run a single instance when using SQLite; multiple instances do not share the database.
+
+The service enables authentication and secure cookies by default. No credentials are committed. Set
+`PFIS_ADMIN_EMAIL` and `PFIS_ADMIN_PASSWORD` as encrypted Render environment variables before first startup
+to bootstrap an administrator (set both or neither); otherwise, the first account can register at `/register`.
+The bootstrap password must meet the existing password requirements. `PFIS_ADMIN_NAME` is optional. The
+included defaults also set `LLM_PROVIDER=none`; all other optional integrations retain their existing defaults.
+
+Required deployment environment variables: none need to be manually configured for a basic deployment.
+Render injects `PORT`; `DATA_DIR` and the secure-auth settings are configured in `render.yaml` and have
+container defaults. Recommended optional secrets are `PFIS_ADMIN_EMAIL` and `PFIS_ADMIN_PASSWORD`.
+
+Local combined-image build:
+
+```powershell
+docker build -t pfis .
+docker run --rm -p 10000:10000 -e PORT=10000 -e DATA_DIR=/var/data pfis
+```
+
+The first startup may take roughly 30 seconds while the model is trained. Docker health checks allow 120 seconds
+for this initialization, and Render uses `/health` before routing traffic.
+
+## Deployment (separate Railway or Docker services)
 
 The repository includes a backend image definition at `backend/Dockerfile` and a frontend image at
 `frontend/Dockerfile`. The frontend image serves the Vite build with Nginx and proxies `/api`, `/ws` and `/health`

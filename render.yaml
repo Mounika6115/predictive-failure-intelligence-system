@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: pfis
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: PFIS_AUTH_ENABLED
+        value: "1"
+      - key: PFIS_COOKIE_SECURE
+        value: "1"
+      - key: LLM_PROVIDER
+        value: none
