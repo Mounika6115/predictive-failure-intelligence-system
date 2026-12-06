@@ -8,7 +8,7 @@ RUN npm run build
 
 FROM nginx:alpine
 
-RUN apk add --no-cache gettext
+RUN apk add --no-cache ca-certificates gettext
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY frontend/nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY frontend/docker-entrypoint.sh /docker-entrypoint-pfis.sh
